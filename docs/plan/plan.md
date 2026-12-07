@@ -37,7 +37,8 @@ learning approaches) that predates this doc.
   the plan and the [production release runbook](../operations/production-release.md);
   the runbook requires validating the GitOps manifest before each release or
   rollback change.
-- CI/CD migration off GitHub Actions onto Argo Workflows (`iad-ci`) is
+- CI/CD migration off GitHub Actions onto Argo Workflows (`iad-ci`; destination since its 2026-12-08
+  retirement is the shared `website-build` WorkflowTemplate on ardenone-cluster's Argo Workflows `ci` lane (`declarative-config/k8s/ardenone-cluster/ci/website-build-workflowtemplate.yml`, per-site settings in `ci/website-sites-configmap.yml`, trigger `website-push` in `argo-events/ci-generic-sensor.yml`; Forgejo push webhook to `https://webhooks-ardenone-cluster.ardenone.com/ci-push`). Move-list row 21 (`declarative-config/docs/spot-exit/ci-move-list.md`) is still **NEEDS-PORT**: the route is installed but not live until a fresh Cloudflare Pages token is issued (`declarat-d26d13e7`), tracked by `declarat-33d4f455`. iad-ci is retired (hard stop 2026-12-08 17:00 CT)) is
   **already tracked** in this repo's own beads workspace (bf-2jh, bf-2py,
   bf-vh3, bf-25r) — not duplicated here. That migration is also *why* the
   live image is stale: the WASM-optimization commits on `main` (see below)
